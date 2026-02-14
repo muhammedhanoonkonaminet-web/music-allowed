@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💗</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#ffffff);
+text-align:center;
+overflow-x:hidden;
+}
+
+/* Card */
+.container{
+margin:40px auto;
+width:90%;
+max-width:520px;
+background:rgba(255,255,255,0.8);
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Days counter */
+.countdown{
+font-size:22px;
+color:#ff4d88;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+/* Timeline */
+.timeline{
+text-align:left;
+margin-top:20px;
+}
+
+.message{
+background:#ffe6f0;
+padding:12px;
+border-radius:15px;
+margin:10px 0;
+opacity:0;
+transform:translateY(20px);
+animation:fadeIn 1s forwards;
+}
+
+.message:nth-child(2){animation-delay:1s;}
+.message:nth-child(3){animation-delay:2s;}
+
+@keyframes fadeIn{
+to{opacity:1; transform:translateY(0);}
+}
+
+/* Highlight */
+.highlight{
+background:#ffccdd;
+padding:18px;
+border-radius:15px;
+margin-top:20px;
+font-style:italic;
+color:#d6336c;
+}
+
+/* Button */
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+background:#ff4d88;
+color:white;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+}
+
+/* Floating hearts */
+.floatHeart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+opacity:0.6;
+}
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:0;}
+10%{opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Swipe hearts */
+.swipeHeart{
+position:fixed;
+font-size:20px;
+pointer-events:none;
+animation:swipe 2s forwards;
+}
+@keyframes swipe{
+0%{opacity:1; transform:translateY(0);}
+100%{opacity:0; transform:translateY(-150px);}
+}
+
+h1{color:#d6336c;}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="container">
+
+<h1>For You 💗</h1>
+
+<div class="countdown" id="days"></div>
+
+<p>
+I may not always know how to express feelings,<br>
+but talking to you feels calm and comforting 🌸
+</p>
+
+<p>
+Every day I notice small things about you…<br>
+and somehow you feel more special than before ☺️
+</p>
+
+<!-- Chat Timeline -->
+<div class="timeline">
+<div class="message">You: "Dry ayya life ippam greenery ayi 🌿"</div>
+<div class="message">Her: "Njn always happy when I message you ❤️"</div>
+<div class="message">You: "Talking to you is my favorite part of the day 💗"</div>
+</div>
+
+<!-- Highlight -->
+<div class="highlight">
+"Yesterday I slept peacefully after so long…  
+because you were the last thought in my mind."
+</div>
+
+<button onclick="playMusic()">Tap here… I have something for you 💗</button>
+
+</div>
+
+<!-- Floating hearts -->
+<span class="floatHeart" style="left:10%">💗</span>
+<span class="floatHeart" style="left:30%;animation-delay:1s;">💞</span>
+<span class="floatHeart" style="left:60%;animation-delay:2s;">💖</span>
+<span class="floatHeart" style="left:80%;animation-delay:3s;">💗</span>
+
+<script>
+
+/* Days counter */
+const startDate = new Date("Jan 6, 2026");
+const today = new Date();
+const diffTime = today - startDate;
+const days = Math.floor(diffTime/(1000*60*60*24));
+
+document.getElementById("days").innerText =
+"💞 " + days + " days since we started talking";
+
+/* Play music */
+function playMusic(){
+document.getElementById("music").play();
+}
+
+/* Swipe heart effect */
+document.addEventListener("mousemove", createHeart);
+document.addEventListener("touchmove", createHeart);
+
+function createHeart(e){
+let heart=document.createElement("div");
+heart.innerHTML="💗";
+heart.className="swipeHeart";
+heart.style.left=(e.pageX || e.touches[0].pageX)+"px";
+heart.style.top=(e.pageY || e.touches[0].pageY)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),2000);
+}
+
+</script>
+
+</body>
+  </html>
